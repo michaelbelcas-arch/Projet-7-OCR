@@ -11,13 +11,16 @@
 	<link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
+	<div class="edit-banner" style="display:none;">
+  		<p>Mode édition</p>
+	</div>
 <header>
 	<h1>Sophie Bluel <span>Architecte d'intérieur</span></h1>
 	<nav>
 		<ul>
 			<li>projets</li>
 			<li>contact</li>
-			<li>login</li>
+			<li><a href="./login.html" id="auth-link">login</a></li>
 			<li><img src="./assets/icons/instagram.png" alt="Instagram"></li>
 		</ul>
 	</nav>
@@ -35,53 +38,18 @@
 		</article>
 	</section>
 	<section id="portfolio">
-		<h2>Mes Projets</h2>
-		<div class="gallery">
-			<figure>
-				<img src="assets/images/abajour-tahina.png" alt="Abajour Tahina">
-				<figcaption>Abajour Tahina</figcaption>
-			</figure>
-			<figure>
-				<img src="assets/images/appartement-paris-v.png" alt="Appartement Paris V">
-				<figcaption>Appartement Paris V</figcaption>
-			</figure>
-			<figure>
-				<img src="assets/images/restaurant-sushisen-londres.png" alt="Restaurant Sushisen - Londres">
-				<figcaption>Restaurant Sushisen - Londres</figcaption>
-			</figure>
-			<figure>
-				<img src="assets/images/la-balisiere.png" alt="Villa “La Balisiere” - Port Louis">
-				<figcaption>Villa “La Balisiere” - Port Louis</figcaption>
-			</figure>
-			<figure>
-				<img src="assets/images/structures-thermopolis.png" alt="Structures Thermopolis">
-				<figcaption>Structures Thermopolis</figcaption>
-			</figure>
-			<figure>
-				<img src="assets/images/appartement-paris-x.png" alt="Appartement Paris X">
-				<figcaption>Appartement Paris X</figcaption>
-			</figure>
-			<figure>
-				<img src="assets/images/le-coteau-cassis.png" alt="Pavillon “Le coteau” - Cassis">
-				<figcaption>Pavillon “Le coteau” - Cassis</figcaption>
-			</figure>
-			<figure>
-				<img src="assets/images/villa-ferneze.png" alt="Villa Ferneze - Isola d’Elba">
-				<figcaption>Villa Ferneze - Isola d’Elba</figcaption>
-			</figure>
-			<figure>
-				<img src="assets/images/appartement-paris-xviii.png" alt="Appartement Paris XVIII">
-				<figcaption>Appartement Paris XVIII</figcaption>
-			</figure>
-			<figure>
-				<img src="assets/images/bar-lullaby-paris.png" alt="Bar “Lullaby” - Paris">
-				<figcaption>Bar “Lullaby” - Paris</figcaption>
-			</figure>
-			<figure>
-				<img src="assets/images/hotel-first-arte-new-delhi.png" alt="Hotel First Arte - New Delhi">
-				<figcaption>Hotel First Arte - New Delhi</figcaption>
-			</figure>
-		</div>
+  		<div class="portfolio-title">
+    		<h2>Mes Projets</h2>
+
+    		<!-- bouton visible seulement si connecté -->
+    		<button class="edit-btn" type="button" aria-label="Modifier la galerie" style="display:none;">
+  				<img src="./assets/icons/modify.png" alt="" class="edit-icon">
+  				Modifier
+			</button>
+  		</div>
+
+  		<div class="filters" aria-label="Filtres des projets"></div>
+  		<div class="gallery"></div>
 	</section>
 	<section id="contact">
 		<h2>Contact</h2>
@@ -105,5 +73,36 @@
 		</ul>
 	</nav>
 </footer>
+<!-- MODALE (étape 6) -->
+<div class="modal-overlay" aria-hidden="true" style="display:none;">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" type="button" aria-label="Fermer la modale">×</button>
+
+    <!-- Vue 1 : Galerie -->
+    <div class="modal-view modal-view-gallery">
+      <h3 id="modal-title">Galerie photo</h3>
+
+      <div class="modal-gallery"></div>
+
+      <div class="modal-actions">
+        <button class="modal-primary-btn" type="button">Ajouter une photo</button>
+      </div>
+    </div>
+
+    <!-- Vue 2 : Ajout (structure seulement pour l’instant) -->
+    <div class="modal-view modal-view-add" style="display:none;">
+      <button class="modal-back" type="button" aria-label="Retour">←</button>
+      <h3>Ajout photo</h3>
+
+      <!-- (formulaire complet à l’étape 8) -->
+      <p style="text-align:center; margin-top:20px;">Formulaire à venir (étape 8)</p>
+
+      <div class="modal-actions">
+        <button class="modal-primary-btn" type="button" disabled>Valider</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="./script.js"></script>
 </body>
 </html>

@@ -186,3 +186,170 @@ footer nav ul {
 	margin: 2em
 }
 
+.filters {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.filter-btn {
+  border: 1px solid #1d6154;
+  background: white;
+  color: #1d6154;
+  padding: 9px 18px;
+  border-radius: 60px;
+  cursor: pointer;
+  font-family: "Syne";
+}
+
+.filter-btn.active {
+  background: #1d6154;
+  color: white;
+}
+
+#login {
+  width: 50%;
+  margin: auto;
+  text-align: center;
+}
+
+#login h2 {
+  margin-bottom: 20px;
+}
+
+#login form {
+  text-align: left;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+#login input {
+  height: 50px;
+  font-size: 1.2em;
+  border: none;
+  box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
+}
+
+#login label {
+  margin: 2em 0 1em 0;
+}
+
+.edit-banner {
+  background: black;
+  color: white;
+  height: 59px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.portfolio-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 1em;
+}
+
+.edit-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #000; /* icône + texte en noir */
+}
+
+.edit-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  width: 630px;
+  background: white;
+  border-radius: 10px;
+  position: relative;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.modal h3 {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 30px;
+  font-family: "Work Sans";
+  color: #000;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  border: none;
+  background: transparent;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.modal-back {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-gallery {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.modal-gallery figure {
+  position: relative;
+  margin: 0;
+}
+
+.modal-gallery img {
+  width: 100%;
+  display: block;
+}
+
+.modal-actions {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #b3b3b3;
+  display: flex;
+  justify-content: center;
+}
+
+.modal-primary-btn {
+  font-family: "Syne";
+  font-weight: 700;
+  color: white;
+  background-color: #1D6154;
+  width: 237px;
+  height: 36px;
+  border: none;
+  border-radius: 60px;
+  cursor: pointer;
+}
