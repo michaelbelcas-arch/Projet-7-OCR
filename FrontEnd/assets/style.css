@@ -343,14 +343,28 @@ footer nav ul {
 }
 
 .modal-primary-btn {
-  font-family: "Syne";
-  font-weight: 700;
-  color: white;
-  background-color: #1D6154;
   width: 237px;
   height: 36px;
-  border: none;
   border-radius: 60px;
+  border: none;
+  font-family: 'Syne';
+  font-size: 14px;
+  font-weight: 700;
+  margin: auto;
+  display: block;
+}
+
+/* Désactivé */
+.modal-primary-btn:disabled {
+  background: #A7A7A7;
+  color: white;
+  cursor: not-allowed;
+}
+
+/* Actif */
+.modal-primary-btn:not(:disabled) {
+  background: #1D6154;
+  color: white;
   cursor: pointer;
 }
 
@@ -392,32 +406,43 @@ footer nav ul {
 
 .add-work-form input[type="text"],
 .add-work-form select {
-  height: 50px;
-  font-size: 14px;
+  height: 51px;
   border: none;
-  box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
-  padding: 0 12px;
-  box-sizing: border-box;
+  box-shadow: 0px 4px 14px rgba(0,0,0,0.09);
+  padding: 0 16px;
+  font-size: 14px;
 }
 
 .upload-box {
-  background: #e8f1f6;
+  background: #E8F1F6;
   height: 169px;
   border-radius: 3px;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.upload-placeholder {
+  display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.upload-placeholder img {
+  width: 58px;
+  opacity: 0.4;
 }
 
 .upload-btn {
-  display: inline-block;
-  padding: 10px 20px;
-  border-radius: 50px;
-  background: #cbd6dc;
+  background: #CBD6DC;
   color: #306685;
-  cursor: pointer;
+  border-radius: 50px;
+  padding: 10px 33px;
   font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
 }
 
 .upload-hint {
@@ -429,4 +454,19 @@ footer nav ul {
   max-height: 169px;
   max-width: 100%;
   display: block;
+}
+
+.upload-hint {
+  font-size: 10px;
+  color: #444444;
+}
+
+.modal-separator {
+  height: 1px;
+  background: #B3B3B3;
+  margin: 30px 0;
+}
+
+.modal-content {
+  padding: 45px 30px;
 }
