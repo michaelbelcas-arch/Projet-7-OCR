@@ -1,108 +1,128 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-	<meta charset="UTF-8">
-	<title>Sophie Bluel - Architecte d'intérieur</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans&display=swap" rel="stylesheet">
-	<meta name="description" content="">
-	<link rel="stylesheet" href="./assets/style.css">
+  <meta charset="UTF-8">
+  <title>Sophie Bluel - Architecte d'intérieur</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
 </head>
+
 <body>
-	<div class="edit-banner" style="display:none;">
-  		<p>Mode édition</p>
-	</div>
-<header>
-	<h1>Sophie Bluel <span>Architecte d'intérieur</span></h1>
-	<nav>
-		<ul>
-			<li>projets</li>
-			<li>contact</li>
-			<li><a href="./login.html" id="auth-link">login</a></li>
-			<li><img src="./assets/icons/instagram.png" alt="Instagram"></li>
-		</ul>
-	</nav>
-</header>
-<main>
-	<section id="introduction">
-		<figure>
-			<img src="./assets/images/sophie-bluel.png" alt="">
-		</figure>
-		<article>
-			<h2>Designer d'espace</h2>
-			<p>Je raconte votre histoire, je valorise vos idées. Je vous accompagne de la conception à la livraison finale du chantier.</p>
-			<p>Chaque projet sera étudié en commun, de façon à mettre en valeur les volumes, les matières et les couleurs dans le respect de l’esprit des lieux et le choix adapté des matériaux. Le suivi du chantier sera assuré dans le souci du détail, le respect du planning et du budget.</p>
-			<p>En cas de besoin, une équipe pluridisciplinaire peut-être constituée : architecte DPLG, décorateur(trice)</p>
-		</article>
-	</section>
-	<section id="portfolio">
-  		<div class="portfolio-title">
-    		<h2>Mes Projets</h2>
+  <!-- Bandeau édition -->
+  <div class="edit-banner" style="display:none;">
+    <p>Mode édition</p>
+  </div>
 
-    		<!-- bouton visible seulement si connecté -->
-    		<button class="edit-btn" type="button" aria-label="Modifier la galerie" style="display:none;">
-  				<img src="./assets/icons/modify.png" alt="" class="edit-icon">
-  				Modifier
-			</button>
-  		</div>
+  <header>
+    <h1>Sophie Bluel <span>Architecte d'intérieur</span></h1>
+    <nav>
+      <ul>
+        <li><a href="./index.html">projets</a></li>
+        <li><a href="./index.html#contact">contact</a></li>
+        <li><a href="./login.html" id="auth-link">login</a></li>
+        <li><img src="./assets/icons/instagram.png" alt="Instagram"></li>
+      </ul>
+    </nav>
+  </header>
 
-  		<div class="filters" aria-label="Filtres des projets"></div>
-  		<div class="gallery"></div>
-	</section>
-	<section id="contact">
-		<h2>Contact</h2>
-		<p>Vous avez un projet ? Discutons-en !</p>
-		<form action="#" method="post">
-			<label for="name">Nom</label>
-			<input type="text" name="name" id="name">
-			<label for="email">Email</label>
-			<input type="email" name="email" id="email">
-			<label for="message">Message</label>
-			<textarea name="message" id="message" cols="30" rows="10"></textarea>
-			<input type="submit" value="Envoyer">
-		</form>
-	</section>
-</main>
+  <main>
+    <section id="introduction">
+      <figure>
+        <img src="./assets/images/sophie-bluel.png" alt="">
+      </figure>
+      <article>
+        <h2>Designer d'espace</h2>
+        <p>Je raconte votre histoire...</p>
+        <p>Chaque projet sera étudié...</p>
+        <p>En cas de besoin...</p>
+      </article>
+    </section>
 
-<footer>
-	<nav>
-		<ul>
-			<li>Mentions Légales</li>
-		</ul>
-	</nav>
-</footer>
-<!-- MODALE (étape 6) -->
-<div class="modal-overlay" aria-hidden="true" style="display:none;">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <button class="modal-close" type="button" aria-label="Fermer la modale">×</button>
+    <section id="portfolio">
+      <div class="portfolio-title">
+        <h2>Mes Projets</h2>
+        <button class="edit-btn" type="button" style="display:none;">Modifier</button>
+      </div>
 
-    <!-- Vue 1 : Galerie -->
-    <div class="modal-view modal-view-gallery">
-      <h3 id="modal-title">Galerie photo</h3>
+      <div class="filters" aria-label="Filtres des projets"></div>
+      <div class="gallery"></div>
+    </section>
 
-      <div class="modal-gallery"></div>
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Vous avez un projet ? Discutons-en !</p>
+      <form action="#" method="post">
+        <label for="name">Nom</label>
+        <input type="text" name="name" id="name">
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email">
+        <label for="message">Message</label>
+        <textarea name="message" id="message" cols="30" rows="10"></textarea>
+        <input type="submit" value="Envoyer">
+      </form>
+    </section>
+  </main>
 
-      <div class="modal-actions">
-        <button class="modal-primary-btn" type="button">Ajouter une photo</button>
+  <footer>
+    <nav>
+      <ul><li>Mentions Légales</li></ul>
+    </nav>
+  </footer>
+
+  <!-- MODALE -->
+  <div class="modal-overlay" aria-hidden="true" style="display:none;">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" aria-label="Fermer la modale">×</button>
+
+      <div class="modal-view modal-view-gallery">
+        <h3 id="modal-title">Galerie photo</h3>
+        <div class="modal-gallery"></div>
+        <div class="modal-actions">
+          <button class="modal-primary-btn" type="button">Ajouter une photo</button>
+        </div>
+      </div>
+
+      <div class="modal-view modal-view-add" style="display:none;">
+  		<button class="modal-back" type="button" aria-label="Retour">←</button>
+  		<h3>Ajout photo</h3>
+
+  		<form id="add-work-form" class="add-work-form">
+    	<div class="upload-box">
+      	<div class="upload-preview" style="display:none;">
+        	<img id="preview-img" alt="Aperçu" />
+      	</div>
+
+      	<div class="upload-placeholder">
+        <p style="font-size:40px; margin-bottom:10px;">🖼️</p>
+        <label class="upload-btn" for="image-input">+ Ajouter photo</label>
+        <input id="image-input" name="image" type="file" accept="image/*" hidden />
+        <p class="upload-hint">jpg, png : 4mo max</p>
       </div>
     </div>
 
-    <!-- Vue 2 : Ajout (structure seulement pour l’instant) -->
-    <div class="modal-view modal-view-add" style="display:none;">
-      <button class="modal-back" type="button" aria-label="Retour">←</button>
-      <h3>Ajout photo</h3>
+    <label for="title-input">Titre</label>
+    <input id="title-input" name="title" type="text" required />
 
-      <!-- (formulaire complet à l’étape 8) -->
-      <p style="text-align:center; margin-top:20px;">Formulaire à venir (étape 8)</p>
+    <label for="category-select">Catégorie</label>
+    <select id="category-select" name="category" required>
+      <option value="">--</option>
+    </select>
 
-      <div class="modal-actions">
-        <button class="modal-primary-btn" type="button" disabled>Valider</button>
-      </div>
+    <p id="add-error" style="display:none; color:#d00; text-align:center; margin-top:12px;">
+      Veuillez remplir tous les champs.
+    </p>
+
+    <div class="modal-actions">
+      <button id="validate-btn" class="modal-primary-btn" type="submit" disabled>Valider</button>
+    </div>
+  </form>
+</div>
     </div>
   </div>
-</div>
-<script src="./script.js"></script>
+
+  <script src="./script.js"></script>
 </body>
 </html>
