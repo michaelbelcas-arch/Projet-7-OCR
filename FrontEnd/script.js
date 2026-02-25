@@ -1,13 +1,9 @@
-// ===============================
-// Portfolio Sophie Bluel - Front
-// ===============================
-
 const API_URL = "http://localhost:5678/api";
 
 let allWorks = [];
 let allCategories = [];
 
-// ---------- API ----------
+// ---------------- API ----------------
 async function fetchWorks() {
   const res = await fetch(`${API_URL}/works`);
   if (!res.ok) throw new Error("GET /works a échoué");
@@ -24,8 +20,8 @@ async function deleteWork(id) {
   const token = localStorage.getItem("token");
   if (!token) return;
 
-  const confirmDelete = confirm("Voulez-vous vraiment supprimer ce projet ?");
-  if (!confirmDelete) return;
+  const ok = confirm("Voulez-vous vraiment supprimer ce projet ?");
+  if (!ok) return;
 
   const res = await fetch(`${API_URL}/works/${id}`, {
     method: "DELETE",
@@ -37,18 +33,18 @@ async function deleteWork(id) {
     return;
   }
 
-  // Cache
   allWorks = allWorks.filter((w) => w.id !== id);
-
-  // DOM (galerie + modale)
   document.querySelectorAll(`[data-id="${id}"]`).forEach((el) => el.remove());
 }
 
-async function createWork({ file, title, categoryId, token }) {
+async function createWork({ file, title, categoryId }) {
+  const token = localStorage.getItem("token");
+  if (!token) throw new Error("Pas de token");
+
   const formData = new FormData();
   formData.append("image", file);
   formData.append("title", title);
-  formData.append("category", categoryId); // clé attendue par l'API OC
+  formData.append("category", categoryId);
 
   const res = await fetch(`${API_URL}/works`, {
     method: "POST",
@@ -60,7 +56,7 @@ async function createWork({ file, title, categoryId, token }) {
   return res.json();
 }
 
-// ---------- UI Galerie ----------
+// ---------------- UI : Galerie ----------------
 function renderGallery(works) {
   const gallery = document.querySelector(".gallery");
   if (!gallery) return;
@@ -75,27 +71,27 @@ function renderGallery(works) {
     img.src = work.imageUrl;
     img.alt = work.title;
 
-    const figcaption = document.createElement("figcaption");
-    figcaption.textContent = work.title;
+    const cap = document.createElement("figcaption");
+    cap.textContent = work.title;
 
-    figure.append(img, figcaption);
+    figure.append(img, cap);
     gallery.appendChild(figure);
   }
 }
 
-// ---------- UI Filtres ----------
+// ---------------- UI : Filtres ----------------
 function renderFilters(categories) {
-  const filtersContainer = document.querySelector(".filters");
-  if (!filtersContainer) return;
+  const container = document.querySelector(".filters");
+  if (!container) return;
 
-  filtersContainer.innerHTML = "";
+  container.innerHTML = "";
 
   const btnAll = document.createElement("button");
   btnAll.type = "button";
   btnAll.className = "filter-btn active";
   btnAll.dataset.id = "0";
   btnAll.textContent = "Tous";
-  filtersContainer.appendChild(btnAll);
+  container.appendChild(btnAll);
 
   for (const cat of categories) {
     const btn = document.createElement("button");
@@ -103,14 +99,14 @@ function renderFilters(categories) {
     btn.className = "filter-btn";
     btn.dataset.id = String(cat.id);
     btn.textContent = cat.name;
-    filtersContainer.appendChild(btn);
+    container.appendChild(btn);
   }
 
-  filtersContainer.addEventListener("click", (e) => {
+  container.addEventListener("click", (e) => {
     const btn = e.target.closest(".filter-btn");
     if (!btn) return;
 
-    filtersContainer.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    container.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
 
     const id = Number(btn.dataset.id);
@@ -120,7 +116,7 @@ function renderFilters(categories) {
   });
 }
 
-// ---------- Edit mode ----------
+// ---------------- Edit mode ----------------
 function setupEditMode() {
   const token = localStorage.getItem("token");
 
@@ -131,8 +127,8 @@ function setupEditMode() {
 
   if (token) {
     document.body.classList.add("edit-mode");
-
     if (banner) banner.style.display = "flex";
+    if (banner) banner.setAttribute("aria-hidden", "false");
     if (filters) filters.style.display = "none";
     if (editBtn) editBtn.style.display = "inline-flex";
 
@@ -149,8 +145,8 @@ function setupEditMode() {
     if (editBtn) editBtn.onclick = openModal;
   } else {
     document.body.classList.remove("edit-mode");
-
     if (banner) banner.style.display = "none";
+    if (banner) banner.setAttribute("aria-hidden", "true");
     if (filters) filters.style.display = "flex";
     if (editBtn) editBtn.style.display = "none";
 
@@ -162,7 +158,7 @@ function setupEditMode() {
   }
 }
 
-// ---------- Modale (vues) ----------
+// ---------------- Modale : vues ----------------
 function showModalGalleryView() {
   const v1 = document.querySelector(".modal-view-gallery");
   const v2 = document.querySelector(".modal-view-add");
@@ -177,7 +173,7 @@ function showModalAddView() {
   if (v2) v2.style.display = "block";
 }
 
-// ---------- Modale (galerie) ----------
+// ---------------- Modale : galerie ----------------
 function renderModalGallery(works) {
   const container = document.querySelector(".modal-gallery");
   if (!container) return;
@@ -197,25 +193,25 @@ function renderModalGallery(works) {
     figure.appendChild(img);
 
     if (token) {
-      const trashBtn = document.createElement("button");
-      trashBtn.type = "button";
-      trashBtn.className = "modal-trash";
-      trashBtn.setAttribute("aria-label", `Supprimer ${work.title}`);
-      trashBtn.dataset.id = String(work.id);
+      const trash = document.createElement("button");
+      trash.type = "button";
+      trash.className = "modal-trash";
+      trash.setAttribute("aria-label", `Supprimer ${work.title}`);
+      trash.dataset.id = String(work.id);
 
-      trashBtn.addEventListener("click", async (e) => {
+      trash.addEventListener("click", async (e) => {
         e.stopPropagation();
         await deleteWork(work.id);
       });
 
-      figure.appendChild(trashBtn);
+      figure.appendChild(trash);
     }
 
     container.appendChild(figure);
   }
 }
 
-// ---------- Ajout projet (select catégories) ----------
+// ---------------- Modale : ajout ----------------
 function fillCategorySelect(categories) {
   const select = document.getElementById("category-select");
   if (!select) return;
@@ -229,7 +225,20 @@ function fillCategorySelect(categories) {
   }
 }
 
-// ---------- Ajout projet (events + preview + submit) ----------
+function resetAddFormUI() {
+  const form = document.getElementById("add-work-form");
+  const validateBtn = document.getElementById("validate-btn");
+  const previewWrap = document.querySelector(".upload-preview");
+  const placeholder = document.querySelector(".upload-placeholder");
+  const errorEl = document.getElementById("add-error");
+
+  if (form) form.reset();
+  if (validateBtn) validateBtn.disabled = true;
+  if (errorEl) errorEl.style.display = "none";
+  if (previewWrap) previewWrap.style.display = "none";
+  if (placeholder) placeholder.style.display = "flex";
+}
+
 function setupAddFormEvents() {
   const form = document.getElementById("add-work-form");
   const fileInput = document.getElementById("image-input");
@@ -277,9 +286,6 @@ function setupAddFormEvents() {
     e.preventDefault();
     if (errorEl) errorEl.style.display = "none";
 
-    const token = localStorage.getItem("token");
-    if (!token) return;
-
     const file = fileInput.files[0];
     const title = titleInput.value.trim();
     const categoryId = categorySelect.value;
@@ -290,19 +296,13 @@ function setupAddFormEvents() {
     }
 
     try {
-      const newWork = await createWork({ file, title, categoryId, token });
-
+      const newWork = await createWork({ file, title, categoryId });
       allWorks.push(newWork);
 
       renderGallery(allWorks);
       renderModalGallery(allWorks);
 
-      // reset formulaire + retour vue galerie
-      form.reset();
-      validateBtn.disabled = true;
-      if (previewWrap) previewWrap.style.display = "none";
-      if (placeholder) placeholder.style.display = "flex";
-
+      resetAddFormUI();
       showModalGalleryView();
     } catch (err) {
       console.error(err);
@@ -311,7 +311,7 @@ function setupAddFormEvents() {
   });
 }
 
-// ---------- Modale open/close ----------
+// ---------------- Modale : open/close ----------------
 function openModal() {
   const overlay = document.querySelector(".modal-overlay");
   if (!overlay) return;
@@ -320,22 +320,9 @@ function openModal() {
   overlay.setAttribute("aria-hidden", "false");
 
   fillCategorySelect(allCategories);
+  resetAddFormUI();
   showModalGalleryView();
   renderModalGallery(allWorks);
-}
-
-function resetAddFormUI() {
-  const form = document.getElementById("add-work-form");
-  const validateBtn = document.getElementById("validate-btn");
-  const previewWrap = document.querySelector(".upload-preview");
-  const placeholder = document.querySelector(".upload-placeholder");
-  const errorEl = document.getElementById("add-error");
-
-  if (form) form.reset();
-  if (validateBtn) validateBtn.disabled = true;
-  if (errorEl) errorEl.style.display = "none";
-  if (previewWrap) previewWrap.style.display = "none";
-  if (placeholder) placeholder.style.display = "flex";
 }
 
 function closeModal() {
@@ -344,13 +331,10 @@ function closeModal() {
 
   overlay.style.display = "none";
   overlay.setAttribute("aria-hidden", "true");
-
-  // reset vue + formulaire pour être clean à la prochaine ouverture
   showModalGalleryView();
   resetAddFormUI();
 }
 
-// ---------- Modale events ----------
 function setupModalEvents() {
   const overlay = document.querySelector(".modal-overlay");
   const closeBtn = document.querySelector(".modal-close");
@@ -380,7 +364,7 @@ function setupModalEvents() {
   });
 }
 
-// ---------- INIT ----------
+// ---------------- INIT ----------------
 async function init() {
   try {
     allWorks = await fetchWorks();
@@ -389,11 +373,9 @@ async function init() {
     allCategories = await fetchCategories();
     renderFilters(allCategories);
 
-    fillCategorySelect(allCategories);
-    setupAddFormEvents();
-
     setupEditMode();
     setupModalEvents();
+    setupAddFormEvents();
   } catch (err) {
     console.error(err);
     alert("Erreur : API inaccessible ou erreur JS. Vérifie la console.");

@@ -1,33 +1,73 @@
 const API_URL = "http://localhost:5678/api";
 
-const form = document.getElementById("login-form");
-const errorEl = document.getElementById("login-error");
+function setLoggedInNav() {
+  const token = localStorage.getItem("token");
+  const authLink = document.getElementById("auth-link");
+  if (!authLink) return;
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  if (errorEl) errorEl.style.display = "none";
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  try {
-    const res = await fetch(`${API_URL}/users/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
-
-    if (!res.ok) {
-      if (errorEl) errorEl.style.display = "block";
-      return;
-    }
-
-    const data = await res.json();
-    localStorage.setItem("token", data.token);
-
-    window.location.href = "./index.html";
-  } catch (err) {
-    console.error(err);
-    if (errorEl) errorEl.style.display = "block";
+  if (token) {
+    authLink.textContent = "logout";
+    authLink.href = "#";
+    authLink.onclick = (e) => {
+      e.preventDefault();
+      localStorage.removeItem("token");
+      window.location.reload();
+    };
+  } else {
+    authLink.textContent = "login";
+    authLink.href = "./login.html";
+    authLink.onclick = null;
   }
-});
+}
+
+async function login(email, password) {
+  const res = await fetch(`${API_URL}/users/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+
+  if (!res.ok) return null;
+  return res.json();
+}
+
+function showError(show) {
+  const el = document.getElementById("login-error");
+  if (!el) return;
+  el.style.display = show ? "block" : "none";
+}
+
+function initLoginPage() {
+  setLoggedInNav();
+
+  const form = document.getElementById("login-form");
+  const emailInput = document.getElementById("email");
+  const passInput = document.getElementById("password");
+
+  if (!form || !emailInput || !passInput) return;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showError(false);
+
+    const email = emailInput.value.trim();
+    const password = passInput.value;
+
+    try {
+      const data = await login(email, password);
+
+      if (!data?.token) {
+        showError(true);
+        return;
+      }
+
+      localStorage.setItem("token", data.token);
+      window.location.href = "./index.html";
+    } catch (err) {
+      console.error(err);
+      showError(true);
+    }
+  });
+}
+
+initLoginPage();

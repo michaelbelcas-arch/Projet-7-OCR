@@ -1,9 +1,6 @@
-/* http://meyerweb.com/eric/tools/css/reset/
-   v2.0 | 20110126
-   License: none (public domain)
-*/
-
-/* ===== RESET ===== */
+/* =========================
+   RESET
+   ========================= */
 html, body, div, span, applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
 a, abbr, acronym, address, big, cite, code,
@@ -16,390 +13,522 @@ table, caption, tbody, tfoot, thead, tr, th, td,
 article, aside, canvas, details, embed,
 figure, figcaption, footer, header, hgroup,
 menu, nav, output, ruby, section, summary,
-time, mark, audio, video {
-	margin: 0;
-	padding: 0;
-	border: 0;
-	font-size: 100%;
-	font: inherit;
-	vertical-align: baseline;
+time, mark, audio, video{
+  margin:0;
+  padding:0;
+  border:0;
+  font-size:100%;
+  font:inherit;
+  vertical-align:baseline;
 }
 article, aside, details, figcaption, figure,
-footer, header, hgroup, menu, nav, section {
-	display: block;
+footer, header, hgroup, menu, nav, section{
+  display:block;
 }
-body { line-height: 1; }
-ol, ul { list-style: none; }
-blockquote, q { quotes: none; }
-blockquote:before, blockquote:after,
-q:before, q:after { content: ''; content: none; }
-table { border-collapse: collapse; border-spacing: 0; }
+body{ line-height:1; }
+ol, ul{ list-style:none; }
+table{ border-collapse:collapse; border-spacing:0; }
 
-/* ===== GLOBAL ===== */
-body {
-	max-width: 1140px;
-	margin: auto;
-	font-family: 'Work Sans';
-	font-size: 14px;
-}
-
-a {
-	text-decoration: none;
-	color: inherit;
+/* =========================
+   BASE
+   ========================= */
+body{
+  max-width:1140px;
+  margin:auto;
+  font-family:'Work Sans';
+  font-size:14px;
+  background:#fff;
 }
 
-header {
-	display: flex;
-	justify-content: space-between;
-	margin: 50px 0;
-}
-section {
-	margin: 50px 0;
+header{
+  display:flex;
+  justify-content:space-between;
+  margin:50px 0;
 }
 
-h1 {
-	display: flex;
-	flex-direction: column;
-	font-family: 'Syne';
-	font-size: 22px;
-	font-weight: 800;
-	color: #B1663C;
+section{ margin:50px 0; }
+
+h1{
+  display:flex;
+  flex-direction:column;
+  font-family:'Syne';
+  font-size:22px;
+  font-weight:800;
+  color:#B1663C;
 }
-h1 > span {
-	font-family: 'Work Sans';
-	font-size: 10px;
-	letter-spacing: 0.1em;
+h1 > span{
+  font-family:'Work Sans';
+  font-size:10px;
+  letter-spacing:0.1em;
 }
 
-h2 {
-	font-family: 'Syne';
-	font-weight: 700;
-	font-size: 30px;
-	color: #1D6154;
+h2{
+  font-family:'Syne';
+  font-weight:700;
+  font-size:30px;
+  color:#1D6154;
 }
 
-nav ul {
-	display: flex;
-	align-items: center;
-	list-style-type: none;
+nav ul{
+  display:flex;
+  align-items:center;
 }
-nav li {
-	padding: 0 10px;
-	font-size: 1.2em;
+nav li{
+  padding:0 10px;
+  font-size:1.2em;
 }
-li:hover {
-	color: #B1663C;
+nav a{
+  color:inherit;
+  text-decoration:none; /* important : pas souligné */
 }
-header nav a:hover {
-	color: #B1663C;
+nav a:hover{ color:#B1663C; }
+
+#introduction{
+  display:flex;
+  align-items:center;
+}
+#introduction figure{ flex:1; }
+#introduction img{
+  display:block;
+  margin:auto;
+  width:80%;
+}
+#introduction article{ flex:1; }
+#introduction h2{ margin-bottom:1em; }
+#introduction p{ margin-bottom:0.5em; }
+
+/* Ligne titre portfolio */
+.portfolio-title-row {
+  display: flex;
+  align-items: baseline;   /* ← IMPORTANT */
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 50px;     /* espace avant les photos */
 }
 
-/* ===== INTRO ===== */
-#introduction {
-	display: flex;
-	align-items: center;
-}
-#introduction figure { flex: 1; }
-#introduction img {
-	display: block;
-	margin: auto;
-	width: 80%;
-}
-#introduction article { flex: 1; }
-#introduction h2 { margin-bottom: 1em; }
-#introduction p { margin-bottom: 0.5em; }
-
-/* ===== PORTFOLIO ===== */
 #portfolio h2 {
-	text-align: center;
-	margin-bottom: 1em;
-}
-.gallery {
-	width: 100%;
-	display: grid;
-	grid-template-columns: 1fr 1fr 1fr;
-	grid-column-gap: 20px;
-	grid-row-gap: 20px;
-}
-.gallery img { width: 100%; }
-
-/* ===== CONTACT ===== */
-#contact {
-	width: 50%;
-	margin: auto;
-}
-#contact > * { text-align: center; }
-#contact h2 { margin-bottom: 20px; }
-#contact form {
-	text-align: left;
-	margin-top: 30px;
-	display: flex;
-	flex-direction: column;
-}
-#contact input {
-	height: 50px;
-	font-size: 1.2em;
-	border: none;
-	box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
-}
-#contact label { margin: 2em 0 1em 0; }
-#contact textarea {
-	border: none;
-	box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
-}
-input[type="submit"] {
-	font-family: 'Syne';
-	font-weight: 700;
-	color: white;
-	background-color: #1D6154;
-	margin: 2em auto;
-	width: 180px;
-	text-align: center;
-	border-radius: 60px;
+  margin: 0;
 }
 
-/* ===== FOOTER ===== */
-footer nav ul {
-	display: flex;
-	justify-content: flex-end;
-	margin: 2em;
+.gallery{
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  grid-column-gap:20px;
+  grid-row-gap:20px;
+}
+.gallery img{ width:100%; }
+
+#contact{
+  width:50%;
+  margin:auto;
+}
+#contact > *{ text-align:center; }
+#contact h2{ margin-bottom:20px; }
+#contact form{
+  text-align:left;
+  margin-top:30px;
+  display:flex;
+  flex-direction:column;
+}
+#contact input{
+  height:50px;
+  font-size:1.2em;
+  border:none;
+  box-shadow:0px 4px 14px rgba(0,0,0,0.09);
+  padding:0 14px;
+  box-sizing:border-box;
+}
+#contact label{ margin:2em 0 1em 0; }
+#contact textarea{
+  border:none;
+  box-shadow:0px 4px 14px rgba(0,0,0,0.09);
+  padding:14px;
+  box-sizing:border-box;
 }
 
-/* ===== FILTERS ===== */
-.filters {
-	display: flex;
-	gap: 10px;
-	justify-content: center;
-	margin: 30px 0;
-}
-.filter-btn {
-	border: 1px solid #1D6154;
-	background: white;
-	color: #1D6154;
-	padding: 9px 18px;
-	border-radius: 60px;
-	cursor: pointer;
-	font-family: "Syne";
-}
-.filter-btn.active {
-	background: #1D6154;
-	color: white;
+input[type="submit"]{
+  font-family:'Syne';
+  font-weight:700;
+  color:white;
+  background-color:#1D6154;
+  margin:2em auto;
+  width:180px;
+  text-align:center;
+  border-radius:60px;
+  border:none;
+  cursor:pointer;
+  height:36px;
 }
 
-/* =========================================================
-   MODE ÉDITION - BANDEAU FULL WIDTH (COMME FIGMA)
-   ========================================================= */
-.edit-banner {
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: 100vw;
-	height: 59px;
-	background: #000;
-	color: #fff;
-	display: none;               /* affiché via JS */
-	align-items: center;
-	justify-content: center;
-	z-index: 9999;
-}
-
-/* pousse toute la page sous le bandeau */
-body.edit-mode {
-	padding-top: 59px;
-}
-
-/* enlève le gros margin-top du header uniquement en mode édition */
-body.edit-mode header {
-	margin-top: 0 !important;
-}
-
-/* =========================================================
-   MODALE - (si tu as déjà tes styles modale ailleurs, garde-les
-   et laisse ces blocs à la fin pour corriger/aligner)
-   ========================================================= */
-
-/* poubelle : le figure doit être relative */
-.modal-gallery figure {
-	position: relative;
-}
-
-/* bouton poubelle */
-.modal-trash {
-	position: absolute;
-	top: 6px;
-	right: 6px;
-	width: 20px;
-	height: 20px;
-	border: none;
-	background: #000;
-	border-radius: 3px;
-	cursor: pointer;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	z-index: 10;
-}
-.modal-trash::before {
-	content: "🗑";
-	font-size: 12px;
-	color: #fff;
-}
-
-/* ===== AJOUT PHOTO (STYLE FIGMA) ===== */
-.add-work-form {
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-}
-
-.add-work-form label {
-	font-weight: 500;
-}
-
-.add-work-form input[type="text"],
-.add-work-form select {
-	height: 51px;
-	border: none;
-	box-shadow: 0px 4px 14px rgba(0,0,0,0.09);
-	padding: 0 16px;
-	font-size: 14px;
-	box-sizing: border-box;
-}
-
-.upload-box {
-	background: #E8F1F6;
-	height: 169px;
-	border-radius: 3px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-}
-
-.upload-placeholder {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 12px;
-}
-
-.upload-btn {
-	background: #CBD6DC;
-	color: #306685;
-	border-radius: 50px;
-	padding: 10px 33px;
-	font-weight: 600;
-	font-size: 14px;
-	cursor: pointer;
-	border: none;
-}
-
-.upload-hint {
-	font-size: 10px;
-	color: #444444;
-}
-
-.upload-preview {
-	display: none;
-	align-items: center;
-	justify-content: center;
-}
-
-.upload-preview img {
-	max-height: 169px;
-	max-width: 100%;
-	display: block;
-}
-
-.modal-separator {
-	height: 1px;
-	background: #B3B3B3;
-	margin: 30px 0;
-}
-
-/* bouton valider (figma) */
-.modal-primary-btn {
-	width: 237px;
-	height: 36px;
-	border-radius: 60px;
-	border: none;
-	font-family: 'Syne';
-	font-size: 14px;
-	font-weight: 700;
-	margin: auto;
-	display: block;
-}
-
-.modal-primary-btn:disabled {
-	background: #A7A7A7;
-	color: #fff;
-	cursor: not-allowed;
-}
-
-.modal-primary-btn:not(:disabled) {
-	background: #1D6154;
-	color: #fff;
-	cursor: pointer;
+footer nav ul{
+  display:flex;
+  justify-content:flex-end;
+  margin:2em;
 }
 
 /* =========================
-   LOGIN (conforme Figma)
+   FILTRES (Figma)
    ========================= */
-.login-section {
-  width: 50%;
-  margin: 150px auto 0 auto; /* descend le formulaire comme sur la maquette */
-  text-align: center;
+.filters{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin:30px 0;
+}
+.filter-btn{
+  border:1px solid #1d6154;
+  background:white;
+  color:#1d6154;
+  padding:9px 18px;
+  border-radius:60px;
+  cursor:pointer;
+  font-family:"Syne";
+}
+.filter-btn.active{
+  background:#1d6154;
+  color:white;
 }
 
-.login-section h2 {
-  margin-bottom: 35px;
+/* =========================
+   MODE ÉDITION (Bandeau)
+   ========================= */
+.edit-banner{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100vw;
+  height:59px;
+  background:#000;
+  color:#fff;
+  display:none; /* affiché via JS */
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+.edit-banner-inner{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Work Sans';
+  font-size:16px;
+}
+body.edit-mode{
+  padding-top:59px;
 }
 
-.login-form {
+/* bouton modifier */
+.edit-btn {
   display: flex;
-  flex-direction: column;
-  text-align: left;
-}
-
-.login-form label {
-  margin: 2em 0 1em 0;
-}
-
-.login-form input {
-  height: 50px;
-  font-size: 1.2em;
-  border: none;
-  box-shadow: 0px 4px 14px rgba(0,0,0,0.09);
-  padding: 0 14px;
-  box-sizing: border-box;
-}
-
-.login-btn {
-  font-family: 'Syne';
-  font-weight: 700;
-  color: white;
-  background-color: #1D6154;
-  margin: 2em auto 1em auto;
-  width: 180px;
-  height: 36px;
-  text-align: center;
-  border-radius: 60px;
+  align-items: center;
+  gap: 6px;
+  background: none;
   border: none;
   cursor: pointer;
+  font-family: 'Work Sans';
+  font-size: 14px;
+  color: #000;
+  padding: 0;
 }
 
-.forgot-link {
-  text-decoration: underline;
-  color: #3D3D3D;
-  text-align: center;
+/* =========================
+   ICONES CRAYON (SVG mask)
+   ========================= */
+.icon-pencil{
+  width:16px;
+  height:16px;
+  background: currentColor;
+  display:inline-block;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm2.92 2.83H5v-.92l9.06-9.06.92.92L5.92 20.08zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z'/%3E%3C/svg%3E") no-repeat center / contain;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm2.92 2.83H5v-.92l9.06-9.06.92.92L5.92 20.08zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.icon-pencil--white{ color:#fff; }
+.icon-pencil--black{ color:#000; }
+
+/* =========================
+   MODALE (Figma)
+   ========================= */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:10000;
 }
 
-.login-error {
-  color: #d00;
-  text-align: center;
-  margin-top: 18px;
+.modal-content{
+  width:630px;
+  max-width:95vw;
+  background:#fff;
+  border-radius:10px;
+  padding:45px 30px 35px;
+  position:relative;
 }
 
-/* Ajustement header en mode édition */
-body.edit-mode header {
-  margin: 30px 0 50px 0 !important;
+.modal-close{
+  position:absolute;
+  top:20px;
+  right:20px;
+  background:none;
+  border:none;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.modal-back{
+  position:absolute;
+  top:20px;
+  left:20px;
+  background:none;
+  border:none;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.modal-view h3{
+  text-align:center;
+  font-family:'Work Sans';
+  font-size:26px;
+  margin-bottom:30px;
+}
+
+.modal-gallery{
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:12px;
+  margin-bottom:30px;
+}
+
+.modal-gallery figure{
+  position:relative;
+}
+
+.modal-gallery img{
+  width:100%;
+  display:block;
+}
+
+.modal-trash{
+  position:absolute;
+  top:6px;
+  right:6px;
+  width:20px;
+  height:20px;
+  border:none;
+  border-radius:2px;
+  background:#000;
+  cursor:pointer;
+}
+.modal-trash::before{
+  content:"🗑️";
+  font-size:12px;
+  line-height:1;
+  filter: grayscale(1) brightness(10);
+}
+
+.modal-separator{
+  width:420px;
+  max-width:80%;
+  height:1px;
+  background:#B3B3B3;
+  margin:10px auto 20px;
+}
+
+.modal-primary-btn{
+  display:block;
+  margin:0 auto;
+  width:237px;
+  height:36px;
+  border-radius:60px;
+  border:none;
+  cursor:pointer;
+  background:#1D6154;
+  color:#fff;
+  font-family:'Syne';
+  font-weight:700;
+}
+.modal-primary-btn:disabled{
+  opacity:0.5;
+  cursor:not-allowed;
+}
+
+.add-work-form label{
+  display:block;
+  margin:18px 0 10px;
+  font-family:'Work Sans';
+}
+.add-work-form input,
+.add-work-form select{
+  width:100%;
+  height:50px;
+  border:none;
+  box-shadow:0px 4px 14px rgba(0,0,0,0.09);
+  padding:0 14px;
+  box-sizing:border-box;
+  font-size:14px;
+}
+
+.upload-box{
+  width:100%;
+  height:169px;
+  background:#E8F1F6;
+  border-radius:3px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:10px;
+  position:relative;
+}
+
+.upload-placeholder{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+
+.upload-icon{
+  font-size:40px;
+  opacity:0.6;
+}
+
+.upload-btn{
+  background:#CBD6DC;
+  color:#306685;
+  padding:10px 20px;
+  border-radius:50px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.upload-hint{
+  font-size:10px;
+  color:#444;
+}
+
+.upload-preview{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.upload-preview img{
+  max-height:169px;
+  max-width:100%;
+  object-fit:cover;
+}
+
+.form-error{
+  color:#d00;
+  text-align:center;
+  margin-top:12px;
+}
+
+/* =========================
+   LOGIN (pour coller Figma)
+   ========================= */
+.login-section{
+  width:50%;
+  margin:150px auto 0 auto;
+  text-align:center;
+}
+.login-section h2{
+  margin-bottom:35px;
+}
+.login-form{
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+}
+.login-form label{
+  margin:2em 0 1em 0;
+}
+.login-form input{
+  height:50px;
+  font-size:1.2em;
+  border:none;
+  box-shadow:0px 4px 14px rgba(0,0,0,0.09);
+  padding:0 14px;
+  box-sizing:border-box;
+}
+.login-btn{
+  font-family:'Syne';
+  font-weight:700;
+  color:white;
+  background-color:#1D6154;
+  margin:2em auto 1em auto;
+  width:180px;
+  height:36px;
+  text-align:center;
+  border-radius:60px;
+  border:none;
+  cursor:pointer;
+}
+.forgot-link{
+  text-decoration:underline;
+  color:#3D3D3D;
+  text-align:center;
+}
+.login-error{
+  color:#d00;
+  text-align:center;
+  margin-top:18px;
+}
+
+/* ===== Ajustements Figma : Portfolio spacing ===== */
+
+/* La ligne "Mes projets  (icon) modifier" */
+#portfolio .portfolio-title-row {
+  margin-bottom: 45px;  /* <-- augmente l’espace avant les photos */
+}
+
+/* Si tu as des filtres (mode non connecté), on gère aussi l’espace */
+#portfolio .filters {
+  margin: 25px 0 35px;
+}
+
+/* La grille elle-même */
+#portfolio .gallery {
+  margin-top: 0;
+}
+
+/* ===== Espacement Figma sections ===== */
+
+/* Plus d’espace entre la section intro et Mes Projets */
+#introduction {
+  margin-bottom: 100px;  /* augmente l’espace ici */
+}
+
+/* Ligne "Mes Projets" */
+#portfolio h2 {
+  margin-bottom: 50px;   /* espace avant les photos */
+}
+
+/* Galerie */
+.gallery {
+  margin-top: 0;
+}
+
+/* ===== Ajustement Figma : bloc texte introduction ===== */
+
+#introduction article {
+  max-width: 404px;          /* colonne proche Figma */
+}
+
+#introduction article p {
+  color: #3d3d3d;            /* gris Figma (au lieu de noir) */
+  font-size: 14px;
+  line-height: 1.55;         /* texte plus aéré */
+  letter-spacing: 0.01em;    /* très léger, effet Figma */
+  margin-bottom: 18px;       /* espace entre paragraphes */
+}
+
+/* le titre est OK mais on fixe proprement */
+#introduction article h2 {
+  margin-bottom: 18px;
 }

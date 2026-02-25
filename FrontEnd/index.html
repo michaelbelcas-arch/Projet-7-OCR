@@ -4,17 +4,21 @@
   <meta charset="UTF-8" />
   <title>Sophie Bluel - Architecte d'intérieur</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans&display=swap" rel="stylesheet" />
-  <meta name="description" content="" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="./assets/style.css" />
 </head>
 
 <body>
-  <!-- Bandeau édition (affiché seulement si token) -->
-  <div class="edit-banner">
-    <p>Mode édition</p>
+  <!-- Bandeau édition (visible seulement si token) -->
+  <div class="edit-banner" aria-hidden="true">
+    <div class="edit-banner-inner">
+      <span class="icon-pencil icon-pencil--white" aria-hidden="true"></span>
+      <span>Mode édition</span>
+    </div>
   </div>
 
   <header>
@@ -33,7 +37,7 @@
   <main>
     <section id="introduction">
       <figure>
-        <img src="./assets/images/sophie-bluel.png" alt="" />
+        <img src="./assets/images/sophie-bluel.png" alt="">
       </figure>
       <article>
         <h2>Designer d'espace</h2>
@@ -44,19 +48,17 @@
     </section>
 
     <section id="portfolio">
-      <div style="display:flex; align-items:center; justify-content:center; gap:20px;">
+      <div class="portfolio-title-row">
         <h2>Mes Projets</h2>
 
-        <!-- Bouton Modifier (affiché seulement si token) -->
-        <button class="edit-btn" type="button" style="display:none; background:none; border:none; cursor:pointer; font-family: 'Work Sans';">
-          Modifier
+        <!-- visible seulement si token -->
+        <button class="edit-btn" type="button" style="display:none;">
+          <span class="icon-pencil icon-pencil--black" aria-hidden="true"></span>
+          <span>modifier</span>
         </button>
       </div>
 
-      <!-- Filtres (cachés en mode édition) -->
       <div class="filters"></div>
-
-      <!-- Galerie dynamique -->
       <div class="gallery"></div>
     </section>
 
@@ -65,15 +67,15 @@
       <p>Vous avez un projet ? Discutons-en !</p>
       <form action="#" method="post">
         <label for="name">Nom</label>
-        <input type="text" name="name" id="name" />
+        <input type="text" name="name" id="name">
 
         <label for="email">Email</label>
-        <input type="email" name="email" id="email" />
+        <input type="email" name="email" id="email">
 
         <label for="message">Message</label>
         <textarea name="message" id="message" cols="30" rows="10"></textarea>
 
-        <input type="submit" value="Envoyer" />
+        <input type="submit" value="Envoyer">
       </form>
     </section>
   </main>
@@ -86,18 +88,19 @@
     </nav>
   </footer>
 
-  <!-- ======================
-       MODALE
-  ====================== -->
+  <!-- =========================
+       MODALE (2 vues)
+  ========================= -->
   <div class="modal-overlay" aria-hidden="true" style="display:none;">
-    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Modale édition" style="background:white; border-radius:10px; width:630px; max-width:95vw; padding:45px 30px; position:relative;">
-      <button class="modal-close" type="button" aria-label="Fermer" style="position:absolute; top:20px; right:20px; background:none; border:none; font-size:22px; cursor:pointer;">×</button>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Modale édition">
+
+      <button class="modal-close" type="button" aria-label="Fermer">×</button>
 
       <!-- Vue 1 : Galerie -->
       <div class="modal-view modal-view-gallery">
-        <h3 style="text-align:center; font-family:'Work Sans'; font-size:26px; margin-bottom:30px;">Galerie photo</h3>
+        <h3>Galerie photo</h3>
 
-        <div class="modal-gallery" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; margin-bottom:30px;"></div>
+        <div class="modal-gallery"></div>
 
         <div class="modal-separator"></div>
 
@@ -106,33 +109,33 @@
 
       <!-- Vue 2 : Ajout -->
       <div class="modal-view modal-view-add" style="display:none;">
-        <button class="modal-back" type="button" aria-label="Retour" style="position:absolute; top:20px; left:20px; background:none; border:none; font-size:22px; cursor:pointer;">←</button>
+        <button class="modal-back" type="button" aria-label="Retour">←</button>
 
-        <h3 style="text-align:center; font-family:'Work Sans'; font-size:26px; margin-bottom:30px;">Ajout photo</h3>
+        <h3>Ajout photo</h3>
 
         <form id="add-work-form" class="add-work-form">
           <div class="upload-box">
-            <div class="upload-preview">
-              <img id="preview-img" alt="Aperçu" />
+            <div class="upload-preview" style="display:none;">
+              <img id="preview-img" alt="Aperçu">
             </div>
 
             <div class="upload-placeholder">
-              <p style="font-size:40px;">🖼️</p>
+              <div class="upload-icon">🖼️</div>
               <label class="upload-btn" for="image-input">+ Ajouter photo</label>
-              <input id="image-input" name="image" type="file" accept="image/*" hidden />
+              <input id="image-input" name="image" type="file" accept="image/*" hidden>
               <p class="upload-hint">jpg, png : 4mo max</p>
             </div>
           </div>
 
           <label for="title-input">Titre</label>
-          <input id="title-input" name="title" type="text" required />
+          <input id="title-input" name="title" type="text" required>
 
           <label for="category-select">Catégorie</label>
           <select id="category-select" name="category" required>
             <option value="">--</option>
           </select>
 
-          <p id="add-error" style="display:none; color:#d00; text-align:center; margin-top:12px;">
+          <p id="add-error" class="form-error" style="display:none;">
             Veuillez remplir tous les champs.
           </p>
 
@@ -141,6 +144,7 @@
           <button id="validate-btn" class="modal-primary-btn" type="submit" disabled>Valider</button>
         </form>
       </div>
+
     </div>
   </div>
 
