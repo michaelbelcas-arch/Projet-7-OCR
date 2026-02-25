@@ -1,28 +1,30 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>Sophie Bluel - Architecte d'intérieur</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans&display=swap" rel="stylesheet" />
+  <meta name="description" content="" />
+  <link rel="stylesheet" href="./assets/style.css" />
 </head>
 
 <body>
-  <!-- Bandeau édition -->
-  <div class="edit-banner" style="display:none;">
+  <!-- Bandeau édition (affiché seulement si token) -->
+  <div class="edit-banner">
     <p>Mode édition</p>
   </div>
 
   <header>
     <h1>Sophie Bluel <span>Architecte d'intérieur</span></h1>
+
     <nav>
       <ul>
-        <li><a href="./index.html">projets</a></li>
-        <li><a href="./index.html#contact">contact</a></li>
-        <li><a href="./login.html" id="auth-link">login</a></li>
+        <li><a href="#portfolio">projets</a></li>
+        <li><a href="#contact">contact</a></li>
+        <li><a id="auth-link" href="./login.html">login</a></li>
         <li><img src="./assets/icons/instagram.png" alt="Instagram"></li>
       </ul>
     </nav>
@@ -31,24 +33,30 @@
   <main>
     <section id="introduction">
       <figure>
-        <img src="./assets/images/sophie-bluel.png" alt="">
+        <img src="./assets/images/sophie-bluel.png" alt="" />
       </figure>
       <article>
         <h2>Designer d'espace</h2>
         <p>Je raconte votre histoire, je valorise vos idées. Je vous accompagne de la conception à la livraison finale du chantier.</p>
-		<p>Chaque projet sera étudié en commun, de façon à mettre en valeur les volumes, les matières et les couleurs dans le respect de l’esprit des lieux et le choix adapté des matériaux. Le suivi du chantier sera assuré dans le souci du détail, le respect du planning et du budget.</p>
-		<p>En cas de besoin, une équipe pluridisciplinaire peut-être constituée : architecte DPLG, décorateur(trice)</p>
+        <p>Chaque projet sera étudié en commun, de façon à mettre en valeur les volumes, les matières et les couleurs dans le respect de l’esprit des lieux et le choix adapté des matériaux. Le suivi du chantier sera assuré dans le souci du détail, le respect du planning et du budget.</p>
+        <p>En cas de besoin, une équipe pluridisciplinaire peut-être constituée : architecte DPLG, décorateur(trice)</p>
       </article>
     </section>
 
     <section id="portfolio">
-      <div class="portfolio-title">
+      <div style="display:flex; align-items:center; justify-content:center; gap:20px;">
         <h2>Mes Projets</h2>
-		<div class="modal-separator"></div>
-        <button class="edit-btn" type="button" style="display:none;">Modifier</button>
+
+        <!-- Bouton Modifier (affiché seulement si token) -->
+        <button class="edit-btn" type="button" style="display:none; background:none; border:none; cursor:pointer; font-family: 'Work Sans';">
+          Modifier
+        </button>
       </div>
 
-      <div class="filters" aria-label="Filtres des projets"></div>
+      <!-- Filtres (cachés en mode édition) -->
+      <div class="filters"></div>
+
+      <!-- Galerie dynamique -->
       <div class="gallery"></div>
     </section>
 
@@ -57,70 +65,82 @@
       <p>Vous avez un projet ? Discutons-en !</p>
       <form action="#" method="post">
         <label for="name">Nom</label>
-        <input type="text" name="name" id="name">
+        <input type="text" name="name" id="name" />
+
         <label for="email">Email</label>
-        <input type="email" name="email" id="email">
+        <input type="email" name="email" id="email" />
+
         <label for="message">Message</label>
         <textarea name="message" id="message" cols="30" rows="10"></textarea>
-        <input type="submit" value="Envoyer">
+
+        <input type="submit" value="Envoyer" />
       </form>
     </section>
   </main>
 
   <footer>
     <nav>
-      <ul><li>Mentions Légales</li></ul>
+      <ul>
+        <li>Mentions Légales</li>
+      </ul>
     </nav>
   </footer>
 
-  <!-- MODALE -->
+  <!-- ======================
+       MODALE
+  ====================== -->
   <div class="modal-overlay" aria-hidden="true" style="display:none;">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" type="button" aria-label="Fermer la modale">×</button>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Modale édition" style="background:white; border-radius:10px; width:630px; max-width:95vw; padding:45px 30px; position:relative;">
+      <button class="modal-close" type="button" aria-label="Fermer" style="position:absolute; top:20px; right:20px; background:none; border:none; font-size:22px; cursor:pointer;">×</button>
 
+      <!-- Vue 1 : Galerie -->
       <div class="modal-view modal-view-gallery">
-        <h3 id="modal-title">Galerie photo</h3>
-        <div class="modal-gallery"></div>
-        <div class="modal-actions">
-          <button class="modal-primary-btn" type="button">Ajouter une photo</button>
-        </div>
+        <h3 style="text-align:center; font-family:'Work Sans'; font-size:26px; margin-bottom:30px;">Galerie photo</h3>
+
+        <div class="modal-gallery" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; margin-bottom:30px;"></div>
+
+        <div class="modal-separator"></div>
+
+        <button class="modal-primary-btn" type="button">Ajouter une photo</button>
       </div>
 
+      <!-- Vue 2 : Ajout -->
       <div class="modal-view modal-view-add" style="display:none;">
-  		<button class="modal-back" type="button" aria-label="Retour">←</button>
-  		<h3>Ajout photo</h3>
+        <button class="modal-back" type="button" aria-label="Retour" style="position:absolute; top:20px; left:20px; background:none; border:none; font-size:22px; cursor:pointer;">←</button>
 
-  		<form id="add-work-form" class="add-work-form">
-    	<div class="upload-box">
-      	<div class="upload-preview" style="display:none;">
-        	<img id="preview-img" alt="Aperçu" />
-      	</div>
+        <h3 style="text-align:center; font-family:'Work Sans'; font-size:26px; margin-bottom:30px;">Ajout photo</h3>
 
-      	<div class="upload-placeholder">
-        <p style="font-size:40px; margin-bottom:10px;">🖼️</p>
-        <label class="upload-btn" for="image-input">+ Ajouter photo</label>
-        <input id="image-input" name="image" type="file" accept="image/*" hidden />
-        <p class="upload-hint">jpg, png : 4mo max</p>
+        <form id="add-work-form" class="add-work-form">
+          <div class="upload-box">
+            <div class="upload-preview">
+              <img id="preview-img" alt="Aperçu" />
+            </div>
+
+            <div class="upload-placeholder">
+              <p style="font-size:40px;">🖼️</p>
+              <label class="upload-btn" for="image-input">+ Ajouter photo</label>
+              <input id="image-input" name="image" type="file" accept="image/*" hidden />
+              <p class="upload-hint">jpg, png : 4mo max</p>
+            </div>
+          </div>
+
+          <label for="title-input">Titre</label>
+          <input id="title-input" name="title" type="text" required />
+
+          <label for="category-select">Catégorie</label>
+          <select id="category-select" name="category" required>
+            <option value="">--</option>
+          </select>
+
+          <p id="add-error" style="display:none; color:#d00; text-align:center; margin-top:12px;">
+            Veuillez remplir tous les champs.
+          </p>
+
+          <div class="modal-separator"></div>
+
+          <button id="validate-btn" class="modal-primary-btn" type="submit" disabled>Valider</button>
+        </form>
       </div>
-    </div>
-
-    <label for="title-input">Titre</label>
-    <input id="title-input" name="title" type="text" required />
-
-    <label for="category-select">Catégorie</label>
-    <select id="category-select" name="category" required>
-      <option value="">--</option>
-    </select>
-
-    <p id="add-error" style="display:none; color:#d00; text-align:center; margin-top:12px;">
-      Veuillez remplir tous les champs.
-    </p>
-
-    <div class="modal-actions">
-      <button id="validate-btn" class="modal-primary-btn" type="submit" disabled>Valider</button>
-    </div>
-  </form>
-</div>
     </div>
   </div>
 

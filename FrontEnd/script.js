@@ -29,9 +29,7 @@ async function deleteWork(id) {
 
   const res = await fetch(`${API_URL}/works/${id}`, {
     method: "DELETE",
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
+    headers: { Authorization: `Bearer ${token}` },
   });
 
   if (!res.ok) {
@@ -39,7 +37,7 @@ async function deleteWork(id) {
     return;
   }
 
-  // cache
+  // Cache
   allWorks = allWorks.filter((w) => w.id !== id);
 
   // DOM (galerie + modale)
@@ -50,14 +48,11 @@ async function createWork({ file, title, categoryId, token }) {
   const formData = new FormData();
   formData.append("image", file);
   formData.append("title", title);
-  // Swagger du projet : clé attendue = "category"
-  formData.append("category", categoryId);
+  formData.append("category", categoryId); // clé attendue par l'API OC
 
   const res = await fetch(`${API_URL}/works`, {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
+    headers: { Authorization: `Bearer ${token}` },
     body: formData,
   });
 
@@ -115,9 +110,7 @@ function renderFilters(categories) {
     const btn = e.target.closest(".filter-btn");
     if (!btn) return;
 
-    filtersContainer
-      .querySelectorAll(".filter-btn")
-      .forEach((b) => b.classList.remove("active"));
+    filtersContainer.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
 
     const id = Number(btn.dataset.id);
@@ -137,9 +130,11 @@ function setupEditMode() {
   const authLink = document.getElementById("auth-link");
 
   if (token) {
+    document.body.classList.add("edit-mode");
+
     if (banner) banner.style.display = "flex";
     if (filters) filters.style.display = "none";
-    if (editBtn) editBtn.style.display = "flex";
+    if (editBtn) editBtn.style.display = "inline-flex";
 
     if (authLink) {
       authLink.textContent = "logout";
@@ -153,6 +148,8 @@ function setupEditMode() {
 
     if (editBtn) editBtn.onclick = openModal;
   } else {
+    document.body.classList.remove("edit-mode");
+
     if (banner) banner.style.display = "none";
     if (filters) filters.style.display = "flex";
     if (editBtn) editBtn.style.display = "none";
@@ -199,7 +196,6 @@ function renderModalGallery(works) {
 
     figure.appendChild(img);
 
-    // bouton poubelle seulement si connecté
     if (token) {
       const trashBtn = document.createElement("button");
       trashBtn.type = "button";
@@ -225,7 +221,6 @@ function fillCategorySelect(categories) {
   if (!select) return;
 
   select.innerHTML = `<option value="">--</option>`;
-
   for (const cat of categories) {
     const opt = document.createElement("option");
     opt.value = String(cat.id);
@@ -297,12 +292,12 @@ function setupAddFormEvents() {
     try {
       const newWork = await createWork({ file, title, categoryId, token });
 
-      // MAJ cache + DOM
       allWorks.push(newWork);
+
       renderGallery(allWorks);
       renderModalGallery(allWorks);
 
-      // reset + retour vue galerie
+      // reset formulaire + retour vue galerie
       form.reset();
       validateBtn.disabled = true;
       if (previewWrap) previewWrap.style.display = "none";
@@ -316,7 +311,7 @@ function setupAddFormEvents() {
   });
 }
 
-// ---------- Modale (open/close) ----------
+// ---------- Modale open/close ----------
 function openModal() {
   const overlay = document.querySelector(".modal-overlay");
   if (!overlay) return;
@@ -324,11 +319,23 @@ function openModal() {
   overlay.style.display = "flex";
   overlay.setAttribute("aria-hidden", "false");
 
-  // Select catégories à jour au moment de l'ouverture
   fillCategorySelect(allCategories);
-
   showModalGalleryView();
   renderModalGallery(allWorks);
+}
+
+function resetAddFormUI() {
+  const form = document.getElementById("add-work-form");
+  const validateBtn = document.getElementById("validate-btn");
+  const previewWrap = document.querySelector(".upload-preview");
+  const placeholder = document.querySelector(".upload-placeholder");
+  const errorEl = document.getElementById("add-error");
+
+  if (form) form.reset();
+  if (validateBtn) validateBtn.disabled = true;
+  if (errorEl) errorEl.style.display = "none";
+  if (previewWrap) previewWrap.style.display = "none";
+  if (placeholder) placeholder.style.display = "flex";
 }
 
 function closeModal() {
@@ -337,9 +344,13 @@ function closeModal() {
 
   overlay.style.display = "none";
   overlay.setAttribute("aria-hidden", "true");
+
+  // reset vue + formulaire pour être clean à la prochaine ouverture
+  showModalGalleryView();
+  resetAddFormUI();
 }
 
-// ---------- Modale (events) ----------
+// ---------- Modale events ----------
 function setupModalEvents() {
   const overlay = document.querySelector(".modal-overlay");
   const closeBtn = document.querySelector(".modal-close");
@@ -358,8 +369,15 @@ function setupModalEvents() {
     if (e.key === "Escape") closeModal();
   });
 
-  if (addBtn) addBtn.addEventListener("click", showModalAddView);
-  if (backBtn) backBtn.addEventListener("click", showModalGalleryView);
+  if (addBtn) addBtn.addEventListener("click", () => {
+    resetAddFormUI();
+    showModalAddView();
+  });
+
+  if (backBtn) backBtn.addEventListener("click", () => {
+    resetAddFormUI();
+    showModalGalleryView();
+  });
 }
 
 // ---------- INIT ----------
@@ -371,11 +389,9 @@ async function init() {
     allCategories = await fetchCategories();
     renderFilters(allCategories);
 
-    // Ajout projet
     fillCategorySelect(allCategories);
     setupAddFormEvents();
 
-    // Mode édition + modale
     setupEditMode();
     setupModalEvents();
   } catch (err) {
