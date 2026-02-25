@@ -53,6 +53,16 @@ body {
 	font-family: 'Work Sans' ;
 	font-size: 14px;
 }
+
+header nav a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header nav a:hover {
+  color: #B1663C;
+}
+
 header {
 	display: flex;
 	justify-content: space-between;
